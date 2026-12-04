@@ -19,6 +19,10 @@ variable "subnet_id" {
   type        = string
 }
 
+
+
+
+
 variable "ingress_rules" {
   description = "Inbound security group rules for the workshop Jenkins host."
   type = list(object({
@@ -34,6 +38,14 @@ variable "ingress_rules" {
   }))
   nullable = false
 }
+
+variable"instance_name"{
+  description="Name for EC2 Jenkins instance"
+  type=string
+  default="workshop-jenkins"
+}
+
+
 # -------------------------Jenkins file variables-------------------
 variable "fileName" { type = string }
 variable "filePermission" { type = string }
